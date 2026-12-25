@@ -1,0 +1,43 @@
+// Компиляционные (SCSS) переменные проекта — цвета, отступы, радиусы,
+// брейкпоинты. Цвета собираются в CSS custom properties в index.scss,
+// чтобы уметь переключаться в рантайме между светлой и тёмной темой.
+
+// Брейкпоинты
+$breakpoint-tablet: 768px;
+
+// Отступы
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 20px;
+$space-6: 24px;
+$space-7: 32px;
+$space-8: 48px;
+
+// Радиусы скругления
+$radius-sm: 8px;
+$radius-md: 16px;
+$radius-lg: 20px;
+$radius-full: 50%;
+
+// Тени
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+$shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+// Цветовая палитра — светлая тема
+$white: #ffffff;
+$gray-50: #fafafa;
+$gray-200: #e2e0e6;
+$gray-500: #6b6b6b;
+$gray-900: #1a1a1a;
+$purple-600: #7c3aed;
+
+// Цветовая палитра — тёмная тема
+$gray-950: #121212;
+$gray-900-dark: #1c1c1f;
+$gray-800-dark: #2e2e33;
+$gray-100-dark: #f2f2f2;
+$gray-400-dark: #a0a0a8;
+$purple-300: #a78bfa;
+$purple-950: #16171d;

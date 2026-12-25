@@ -1,0 +1,53 @@
+@use './styles/variables' as v;
+
+* {
+  box-sizing: border-box;
+}
+
+// Цветовые токены — CSS custom properties, т.к. должны переключаться
+// в рантайме вместе с системной темой (в отличие от SCSS-переменных).
+// Сами значения берутся из палитры в styles/_colors.scss.
+:root {
+  --color-bg: #{v.$gray-50};
+  --color-surface: #{v.$white};
+  --color-text: #{v.$gray-900};
+  --color-text-muted: #{v.$gray-500};
+  --color-border: #{v.$gray-200};
+  --color-accent: #{v.$purple-600};
+  --color-accent-contrast: #{v.$white};
+  --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #{v.$gray-950};
+    --color-surface: #{v.$gray-900-dark};
+    --color-text: #{v.$gray-100-dark};
+    --color-text-muted: #{v.$gray-400-dark};
+    --color-border: #{v.$gray-800-dark};
+    --color-accent: #{v.$purple-300};
+    --color-accent-contrast: #{v.$purple-950};
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100svh;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+button {
+  font: inherit;
+}
