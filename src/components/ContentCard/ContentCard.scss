@@ -1,0 +1,36 @@
+@use '../../styles/variables' as v;
+
+.content-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: v.$card-min-width;
+  max-width: v.$card-max-width;
+  height: clamp(v.$card-min-height, 45vh, v.$card-max-height);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: v.$space-6;
+  border-radius: v.$radius-lg;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+
+  &__text {
+    margin: 0;
+    width: 100%;
+    text-align: center;
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  &__text--default {
+    font-size: clamp(20px, 5.5vw, 34px);
+  }
+
+  &__text--display {
+    font-size: clamp(64px, 22vw, 140px);
+    line-height: 1;
+  }
+}

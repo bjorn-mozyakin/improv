@@ -1,5 +1,7 @@
 import { useCallback, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import ContentCard from '../../components/ContentCard/ContentCard'
+import IconButton from '../../components/IconButton/IconButton'
 import { PERSONALITIES } from '../../data/personalities'
 import './PersonalitiesPage.scss'
 
@@ -37,48 +39,10 @@ function PersonalitiesPage() {
 
   return (
     <main className="personalities">
-      <div className="personalities__card">
-        <p className="personalities__name">{current}</p>
-      </div>
+      <ContentCard>{current}</ContentCard>
       <div className="personalities__controls">
-        <button
-          type="button"
-          className="personalities__button personalities__button--next"
-          onClick={handleNext}
-          aria-label="Следующий"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <polyline points="23 4 23 10 17 10" />
-            <polyline points="1 20 1 14 7 14" />
-            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
-          </svg>
-        </button>
-        <button
-          type="button"
-          className="personalities__button personalities__button--exit"
-          onClick={handleExit}
-          aria-label="Выйти"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </button>
+        <IconButton icon="shuffle" variant="accent" ariaLabel="Следующий" onClick={handleNext} />
+        <IconButton icon="close" variant="muted" ariaLabel="Выйти" onClick={handleExit} />
       </div>
     </main>
   )

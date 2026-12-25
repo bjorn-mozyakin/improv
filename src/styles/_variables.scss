@@ -15,6 +15,13 @@ $space-6: 24px;
 $space-7: 32px;
 $space-8: 48px;
 
+// Карточка с результатом генерации — фиксированные границы размера,
+// не зависящие от содержимого
+$card-min-width: 280px;
+$card-max-width: 640px;
+$card-min-height: 240px;
+$card-max-height: 480px;
+
 // Радиусы скругления
 $radius-sm: 8px;
 $radius-md: 16px;

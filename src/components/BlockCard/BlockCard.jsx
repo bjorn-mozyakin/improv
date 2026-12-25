@@ -1,21 +1,10 @@
+import Icon from '../Icon/Icon'
 import './BlockCard.scss'
 
-function BlockCard({ title }) {
+function BlockCard({ title, icon = 'person' }) {
   return (
     <div className="block-card">
-      <svg
-        className="block-card__icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="8" r="4" />
-        <path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8" />
-      </svg>
+      <Icon name={icon} className="block-card__icon" />
       <span className="block-card__title">{title}</span>
     </div>
   )
