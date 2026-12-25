@@ -9,6 +9,11 @@
   gap: v.$space-4;
   padding: v.$space-4;
 
+  &__toggle {
+    display: flex;
+    gap: v.$space-2;
+  }
+
   &__controls {
     display: flex;
     justify-content: center;

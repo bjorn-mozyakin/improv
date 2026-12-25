@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import Button from '../../components/Button/Button'
 import ContentCard from '../../components/ContentCard/ContentCard'
 import IconButton from '../../components/IconButton/IconButton'
-import { ALL_LETTERS, FREQUENT_LETTERS } from '../../data/letters'
+import { ALL_START_LETTERS, FREQUENT_START_LETTERS } from '../../data/letters'
 import './LettersPage.scss'
 
 function shuffle(list) {
@@ -23,14 +23,14 @@ function drawFirst(pool) {
 function LettersPage() {
   const navigate = useNavigate()
   const [mode, setMode] = useState('frequent')
-  const pool = mode === 'all' ? ALL_LETTERS : FREQUENT_LETTERS
+  const pool = mode === 'all' ? ALL_START_LETTERS : FREQUENT_START_LETTERS
   const [{ current }, setState] = useState(() => drawFirst(pool))
 
   const handleModeChange = useCallback(
     (nextMode) => {
       if (nextMode === mode) return
       setMode(nextMode)
-      setState(drawFirst(nextMode === 'all' ? ALL_LETTERS : FREQUENT_LETTERS))
+      setState(drawFirst(nextMode === 'all' ? ALL_START_LETTERS : FREQUENT_START_LETTERS))
     },
     [mode],
   )
