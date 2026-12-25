@@ -34,7 +34,7 @@ function PersonalitiesPage() {
   }, [])
 
   const handleExit = useCallback(() => {
-    navigate('/')
+    navigate('/ideas')
   }, [navigate])
 
   return (

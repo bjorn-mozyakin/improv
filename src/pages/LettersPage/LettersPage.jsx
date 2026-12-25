@@ -46,7 +46,7 @@ function LettersPage() {
   }, [pool])
 
   const handleExit = useCallback(() => {
-    navigate('/')
+    navigate('/ideas')
   }, [navigate])
 
   return (
