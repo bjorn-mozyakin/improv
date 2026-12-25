@@ -13,6 +13,9 @@ function HomePage() {
         <Link to="/letters" className="home__grid-item">
           <BlockCard title="Буквы" icon="letters" />
         </Link>
+        <Link to="/emotions" className="home__grid-item">
+          <BlockCard title="Эмоции" icon="emotion" />
+        </Link>
       </div>
     </main>
   )
