@@ -33,4 +33,9 @@
     font-size: clamp(64px, 22vw, 140px);
     line-height: 1;
   }
+
+  &__text--pair {
+    font-size: clamp(44px, 13vw, 88px);
+    line-height: 1.1;
+  }
 }

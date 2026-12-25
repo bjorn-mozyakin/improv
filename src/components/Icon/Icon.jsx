@@ -18,6 +18,11 @@ const PATHS = {
     </>
   ),
   close: <path d="M6 6l12 12M18 6L6 18" />,
+  startEnd: (
+    <text x="12" y="17" textAnchor="middle" fontSize="13" fontWeight="700" stroke="none" fill="currentColor">
+      А—Я
+    </text>
+  ),
   emotion: (
     <>
       <circle cx="12" cy="12" r="9" />

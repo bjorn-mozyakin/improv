@@ -1,13 +1,31 @@
 @use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
 
 .exercises {
-  padding: v.$space-8 v.$space-4;
+  padding: v.$space-6 v.$space-4 v.$space-8;
   display: flex;
   justify-content: center;
 
-  &__placeholder {
-    color: var(--color-text-muted);
-    font-size: 15px;
-    text-align: center;
+  &__grid {
+    width: 100%;
+    max-width: 480px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: v.$space-3;
+  }
+
+  &__grid-item {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  @include m.tablet-up {
+    padding-top: v.$space-8;
+
+    &__grid {
+      max-width: 640px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: v.$space-6;
+    }
   }
 }
