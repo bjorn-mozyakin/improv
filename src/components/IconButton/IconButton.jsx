@@ -9,7 +9,7 @@ function IconButton({ icon, onClick, ariaLabel, variant = 'default' }) {
       onClick={onClick}
       aria-label={ariaLabel}
     >
-      <Icon name={icon} className="icon-button__icon" />
+      <Icon name={icon} size="sm" className="icon-button__icon" />
     </button>
   )
 }

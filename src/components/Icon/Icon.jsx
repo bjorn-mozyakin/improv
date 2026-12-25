@@ -1,3 +1,5 @@
+import './Icon.scss'
+
 const PATHS = {
   person: (
     <>
@@ -6,7 +8,7 @@ const PATHS = {
     </>
   ),
   letters: (
-    <text x="12" y="17" textAnchor="middle" fontSize="15" fontWeight="700" stroke="none" fill="currentColor">
+    <text x="12" y="17" textAnchor="middle" fontSize="11" fontWeight="700" stroke="none" fill="currentColor">
       Аб
     </text>
   ),
@@ -19,8 +21,8 @@ const PATHS = {
   ),
   close: <path d="M6 6l12 12M18 6L6 18" />,
   startEnd: (
-    <text x="12" y="17" textAnchor="middle" fontSize="13" fontWeight="700" stroke="none" fill="currentColor">
-      А—Я
+    <text x="12" y="17" textAnchor="middle" fontSize="11" fontWeight="700" stroke="none" fill="currentColor">
+      А–Я
     </text>
   ),
   emotion: (
@@ -33,10 +35,12 @@ const PATHS = {
   ),
 }
 
-function Icon({ name, className }) {
+function Icon({ name, className, size = 'sm' }) {
+  const classes = ['icon', `icon--${size}`, className].filter(Boolean).join(' ')
+
   return (
     <svg
-      className={className}
+      className={classes}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

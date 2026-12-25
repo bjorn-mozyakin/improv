@@ -27,7 +27,7 @@ function StartEndPage() {
 
   return (
     <main className="start-end">
-      <ContentCard textVariant="pair">{`${pair.start} — ${pair.end}`}</ContentCard>
+      <ContentCard textVariant="pair">{`${pair.start} – ${pair.end}`}</ContentCard>
       <div className="start-end__controls">
         <IconButton icon="shuffle" variant="accent" ariaLabel="Обновить" onClick={handleNext} />
         <IconButton icon="close" variant="muted" ariaLabel="Выйти" onClick={handleExit} />

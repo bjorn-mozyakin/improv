@@ -20,8 +20,6 @@
   }
 
   &__icon {
-    width: 32px;
-    height: 32px;
     color: var(--color-accent);
   }
 
@@ -38,11 +36,6 @@
     &:hover {
       box-shadow: v.$shadow-md;
       transform: translateY(-2px);
-    }
-
-    &__icon {
-      width: 40px;
-      height: 40px;
     }
 
     &__title {
