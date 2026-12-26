@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import ContentCard from '../../components/ContentCard/ContentCard'
-import IconButton from '../../components/IconButton/IconButton'
+import GeneratorControls from '../../components/GeneratorControls/GeneratorControls'
 import { OBJECTS } from '../../data/objects'
 import { PERSONALITIES } from '../../data/personalities'
 import './PersonalityObjectPage.scss'
@@ -33,10 +33,7 @@ function PersonalityObjectPage() {
         <span className="personality-object__plus">+</span>
         <span className="personality-object__item">{pair.object}</span>
       </ContentCard>
-      <div className="personality-object__controls">
-        <IconButton icon="shuffle" variant="accent" ariaLabel="Обновить" onClick={handleNext} />
-        <IconButton icon="close" variant="muted" ariaLabel="Выйти" onClick={handleExit} />
-      </div>
+      <GeneratorControls onNext={handleNext} onExit={handleExit} />
     </main>
   )
 }

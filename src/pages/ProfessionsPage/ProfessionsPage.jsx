@@ -1,11 +1,16 @@
 import { useCallback, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import Button from '../../components/Button/Button'
 import ContentCard from '../../components/ContentCard/ContentCard'
-import IconButton from '../../components/IconButton/IconButton'
+import GeneratorControls from '../../components/GeneratorControls/GeneratorControls'
+import ModeToggle from '../../components/ModeToggle/ModeToggle'
 import { PROFESSIONS } from '../../data/professions'
 import { QUALIFIERS } from '../../data/qualifiers'
 import './ProfessionsPage.scss'
+
+const MODE_OPTIONS = [
+  { value: 'simple', label: 'Простые' },
+  { value: 'complex', label: 'Сложные' },
+]
 
 function shuffle(list) {
   const result = [...list]
@@ -71,27 +76,9 @@ function ProfessionsPage() {
 
   return (
     <main className="professions">
-      <div className="professions__toggle">
-        <Button
-          variant={mode === 'simple' ? 'primary' : 'secondary'}
-          onClick={() => handleModeChange('simple')}
-        >
-          Простые
-        </Button>
-        <Button
-          variant={mode === 'complex' ? 'primary' : 'secondary'}
-          onClick={() => handleModeChange('complex')}
-        >
-          Сложные
-        </Button>
-      </div>
-
+      <ModeToggle options={MODE_OPTIONS} value={mode} onChange={handleModeChange} />
       <ContentCard>{current}</ContentCard>
-
-      <div className="professions__controls">
-        <IconButton icon="shuffle" variant="accent" ariaLabel="Следующая" onClick={handleNext} />
-        <IconButton icon="close" variant="muted" ariaLabel="Выйти" onClick={handleExit} />
-      </div>
+      <GeneratorControls onNext={handleNext} onExit={handleExit} nextLabel="Следующая" />
     </main>
   )
 }

@@ -1,10 +1,15 @@
 import { useCallback, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import Button from '../../components/Button/Button'
 import ContentCard from '../../components/ContentCard/ContentCard'
-import IconButton from '../../components/IconButton/IconButton'
+import GeneratorControls from '../../components/GeneratorControls/GeneratorControls'
+import ModeToggle from '../../components/ModeToggle/ModeToggle'
 import { ALL_START_LETTERS, FREQUENT_START_LETTERS } from '../../data/letters'
 import './LettersPage.scss'
+
+const MODE_OPTIONS = [
+  { value: 'frequent', label: 'Частые' },
+  { value: 'all', label: 'Все' },
+]
 
 function shuffle(list) {
   const result = [...list]
@@ -51,24 +56,9 @@ function LettersPage() {
 
   return (
     <main className="letters">
-      <div className="letters__toggle">
-        <Button
-          variant={mode === 'frequent' ? 'primary' : 'secondary'}
-          onClick={() => handleModeChange('frequent')}
-        >
-          Частые
-        </Button>
-        <Button variant={mode === 'all' ? 'primary' : 'secondary'} onClick={() => handleModeChange('all')}>
-          Все
-        </Button>
-      </div>
-
+      <ModeToggle options={MODE_OPTIONS} value={mode} onChange={handleModeChange} />
       <ContentCard textVariant="display">{current}</ContentCard>
-
-      <div className="letters__controls">
-        <IconButton icon="shuffle" variant="accent" ariaLabel="Следующая" onClick={handleNext} />
-        <IconButton icon="close" variant="muted" ariaLabel="Выйти" onClick={handleExit} />
-      </div>
+      <GeneratorControls onNext={handleNext} onExit={handleExit} nextLabel="Следующая" />
     </main>
   )
 }

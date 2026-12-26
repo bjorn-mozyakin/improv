@@ -1,0 +1,6 @@
+@use '../../styles/variables' as v;
+
+.mode-toggle {
+  display: flex;
+  gap: v.$space-2;
+}

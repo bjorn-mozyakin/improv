@@ -1,8 +1,8 @@
 import { useCallback, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import Button from '../../components/Button/Button'
 import ContentCard from '../../components/ContentCard/ContentCard'
-import IconButton from '../../components/IconButton/IconButton'
+import GeneratorControls from '../../components/GeneratorControls/GeneratorControls'
+import ModeToggle from '../../components/ModeToggle/ModeToggle'
 import {
   ALL_END_LETTERS,
   ALL_START_LETTERS,
@@ -11,6 +11,11 @@ import {
   FREQUENT_START_LETTERS,
 } from '../../data/letters'
 import './StartEndPage.scss'
+
+const MODE_OPTIONS = [
+  { value: 'frequent', label: 'Частые' },
+  { value: 'all', label: 'Все' },
+]
 
 const EXCLUDED_SET = new Set(EXCLUDED_PAIRS)
 
@@ -59,24 +64,9 @@ function StartEndPage() {
 
   return (
     <main className="start-end">
-      <div className="start-end__toggle">
-        <Button
-          variant={mode === 'frequent' ? 'primary' : 'secondary'}
-          onClick={() => handleModeChange('frequent')}
-        >
-          Частые
-        </Button>
-        <Button variant={mode === 'all' ? 'primary' : 'secondary'} onClick={() => handleModeChange('all')}>
-          Все
-        </Button>
-      </div>
-
+      <ModeToggle options={MODE_OPTIONS} value={mode} onChange={handleModeChange} />
       <ContentCard textVariant="pair">{`${pair.start} – ${pair.end}`}</ContentCard>
-
-      <div className="start-end__controls">
-        <IconButton icon="shuffle" variant="accent" ariaLabel="Обновить" onClick={handleNext} />
-        <IconButton icon="close" variant="muted" ariaLabel="Выйти" onClick={handleExit} />
-      </div>
+      <GeneratorControls onNext={handleNext} onExit={handleExit} />
     </main>
   )
 }

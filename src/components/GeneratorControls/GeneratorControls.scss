@@ -1,0 +1,7 @@
+@use '../../styles/variables' as v;
+
+.generator-controls {
+  display: flex;
+  justify-content: center;
+  gap: v.$space-4;
+}

@@ -20,10 +20,4 @@
     color: var(--color-text-muted);
     margin: v.$space-2 0;
   }
-
-  &__controls {
-    display: flex;
-    justify-content: center;
-    gap: v.$space-4;
-  }
 }
