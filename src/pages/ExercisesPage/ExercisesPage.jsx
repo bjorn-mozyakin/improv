@@ -9,6 +9,9 @@ function ExercisesPage() {
         <Link to="/start-end" className="exercises__grid-item">
           <BlockCard title="Начало-конец" icon="startEnd" />
         </Link>
+        <Link to="/personality-object" className="exercises__grid-item">
+          <BlockCard title="Личность и предмет" icon="personalityObject" />
+        </Link>
       </div>
     </main>
   )

@@ -33,6 +33,13 @@ const PATHS = {
       <line x1="15" y1="9" x2="15.01" y2="9" />
     </>
   ),
+  personalityObject: (
+    <>
+      <circle cx="8" cy="7" r="3" />
+      <path d="M3 19c0-3 2.2-5 5-5s5 2 5 5" />
+      <rect x="14" y="13" width="7" height="7" rx="1" />
+    </>
+  ),
 }
 
 function Icon({ name, className, size = 'sm' }) {
