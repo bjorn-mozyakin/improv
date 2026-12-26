@@ -3,27 +3,17 @@ import { useNavigate } from 'react-router-dom'
 import ContentCard from '../../components/ContentCard/ContentCard'
 import GeneratorControls from '../../components/GeneratorControls/GeneratorControls'
 import ModeToggle from '../../components/ModeToggle/ModeToggle'
+import { useRandomValue } from '../../hooks/useRandomValue'
+import { useShuffleBag } from '../../hooks/useShuffleBag'
 import { PROFESSIONS } from '../../data/professions'
 import { QUALIFIERS } from '../../data/qualifiers'
+import { pickRandom } from '../../utils/random'
 import './ProfessionsPage.scss'
 
 const MODE_OPTIONS = [
   { value: 'simple', label: 'Простые' },
   { value: 'complex', label: 'Сложные' },
 ]
-
-function shuffle(list) {
-  const result = [...list]
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[result[i], result[j]] = [result[j], result[i]]
-  }
-  return result
-}
-
-function pickRandom(list) {
-  return list[Math.floor(Math.random() * list.length)]
-}
 
 function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1)
@@ -37,38 +27,28 @@ function composeComplex() {
     : `${profession}, ${qualifier.text}`
 }
 
-function drawFirstSimple() {
-  const [first, ...rest] = shuffle(PROFESSIONS)
-  return { current: first, queue: rest }
-}
-
 function ProfessionsPage() {
   const navigate = useNavigate()
   const [mode, setMode] = useState('simple')
-  const [{ current }, setState] = useState(drawFirstSimple)
+  const { current: simpleCurrent, next: simpleNext, reset: resetSimple } = useShuffleBag(PROFESSIONS)
+  const { current: complexCurrent, next: complexNext, reset: resetComplex } = useRandomValue(composeComplex)
+
+  const current = mode === 'simple' ? simpleCurrent : complexCurrent
 
   const handleModeChange = useCallback(
     (nextMode) => {
       if (nextMode === mode) return
       setMode(nextMode)
-      setState(nextMode === 'simple' ? drawFirstSimple() : { current: composeComplex(), queue: [] })
+      if (nextMode === 'complex') {
+        resetComplex()
+      } else {
+        resetSimple()
+      }
     },
-    [mode],
+    [mode, resetSimple, resetComplex],
   )
 
-  const handleNext = useCallback(() => {
-    if (mode === 'complex') {
-      setState({ current: composeComplex(), queue: [] })
-      return
-    }
-    setState((prev) => {
-      if (prev.queue.length === 0) {
-        return drawFirstSimple()
-      }
-      const [next, ...rest] = prev.queue
-      return { current: next, queue: rest }
-    })
-  }, [mode])
+  const handleNext = mode === 'complex' ? complexNext : simpleNext
 
   const handleExit = useCallback(() => {
     navigate('/ideas')

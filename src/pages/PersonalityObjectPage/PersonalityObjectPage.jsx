@@ -1,14 +1,12 @@
-import { useCallback, useState } from 'react'
+import { useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import ContentCard from '../../components/ContentCard/ContentCard'
 import GeneratorControls from '../../components/GeneratorControls/GeneratorControls'
+import { useRandomValue } from '../../hooks/useRandomValue'
 import { OBJECTS } from '../../data/objects'
 import { PERSONALITIES } from '../../data/personalities'
+import { pickRandom } from '../../utils/random'
 import './PersonalityObjectPage.scss'
-
-function pickRandom(list) {
-  return list[Math.floor(Math.random() * list.length)]
-}
 
 function drawPair() {
   return { personality: pickRandom(PERSONALITIES), object: pickRandom(OBJECTS) }
@@ -16,11 +14,7 @@ function drawPair() {
 
 function PersonalityObjectPage() {
   const navigate = useNavigate()
-  const [pair, setPair] = useState(drawPair)
-
-  const handleNext = useCallback(() => {
-    setPair(drawPair())
-  }, [])
+  const { current: pair, next: handleNext } = useRandomValue(drawPair)
 
   const handleExit = useCallback(() => {
     navigate('/exercises')

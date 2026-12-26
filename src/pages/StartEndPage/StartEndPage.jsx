@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import ContentCard from '../../components/ContentCard/ContentCard'
 import GeneratorControls from '../../components/GeneratorControls/GeneratorControls'
 import ModeToggle from '../../components/ModeToggle/ModeToggle'
+import { useRandomValue } from '../../hooks/useRandomValue'
 import {
   ALL_END_LETTERS,
   ALL_START_LETTERS,
@@ -10,6 +11,7 @@ import {
   FREQUENT_END_LETTERS,
   FREQUENT_START_LETTERS,
 } from '../../data/letters'
+import { pickRandom } from '../../utils/random'
 import './StartEndPage.scss'
 
 const MODE_OPTIONS = [
@@ -18,10 +20,6 @@ const MODE_OPTIONS = [
 ]
 
 const EXCLUDED_SET = new Set(EXCLUDED_PAIRS)
-
-function pickRandom(list) {
-  return list[Math.floor(Math.random() * list.length)]
-}
 
 function drawPair(startLetters, endLetters) {
   let start
@@ -38,25 +36,25 @@ function StartEndPage() {
   const [mode, setMode] = useState('frequent')
   const startLetters = mode === 'all' ? ALL_START_LETTERS : FREQUENT_START_LETTERS
   const endLetters = mode === 'all' ? ALL_END_LETTERS : FREQUENT_END_LETTERS
-  const [pair, setPair] = useState(() => drawPair(startLetters, endLetters))
+  const {
+    current: pair,
+    next: handleNext,
+    reset,
+  } = useRandomValue(() => drawPair(startLetters, endLetters))
 
   const handleModeChange = useCallback(
     (nextMode) => {
       if (nextMode === mode) return
       setMode(nextMode)
-      setPair(
+      reset(() =>
         drawPair(
           nextMode === 'all' ? ALL_START_LETTERS : FREQUENT_START_LETTERS,
           nextMode === 'all' ? ALL_END_LETTERS : FREQUENT_END_LETTERS,
         ),
       )
     },
-    [mode],
+    [mode, reset],
   )
-
-  const handleNext = useCallback(() => {
-    setPair(drawPair(startLetters, endLetters))
-  }, [startLetters, endLetters])
 
   const handleExit = useCallback(() => {
     navigate('/exercises')
