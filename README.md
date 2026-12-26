@@ -1,16 +1,58 @@
-# React + Vite
+# Импровизация
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Веб-приложение для тренировок и игр по импровизации: разогревающие упражнения, мини-игры и идеи — для тренировок одному, в паре или в компании. Адаптировано под мобильные устройства и десктоп.
 
-Currently, two official plugins are available:
+Сайт: https://bjorn-mozyakin.github.io/improv/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## На чём сделано
 
-## React Compiler
+- **React 19** — интерфейс собран из компонентов.
+- **Vite** — сборка проекта и локальный dev-сервер с мгновенным обновлением при изменении кода.
+- **React Router** (в hash-режиме, `#/...`) — переключение между экранами без перезагрузки страницы. Hash-режим выбран специально, чтобы прямые ссылки и обновление страницы корректно работали на GitHub Pages.
+- **SCSS + БЭМ** — стили пишутся по методологии БЭМ (`блок__элемент--модификатор`), свой файл стилей у каждого компонента. Общие переменные (отступы, радиусы, брейкпоинт, цветовая палитра) собраны в [`src/styles/_variables.scss`](src/styles/_variables.scss).
+- **Светлая/тёмная тема** — через CSS custom properties, переключается автоматически по системной теме устройства (`prefers-color-scheme`).
+- **oxlint** — проверка кода на ошибки и стиль (`npm run lint`).
+- **GitHub Actions** — при пуше в `main` проект автоматически собирается и публикуется на GitHub Pages ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Структура проекта
 
-## Expanding the Oxlint configuration
+```
+src/
+  components/   переиспользуемые UI-компоненты (см. docs/COMPONENTS.md)
+  layouts/      общий каркас страниц (топбар + контент)
+  pages/        экраны приложения
+  data/         списки данных для генераторов (личности, буквы, эмоции, предметы)
+  styles/       общие SCSS-переменные и миксины
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Подробное техническое описание компонентов — в [`docs/COMPONENTS.md`](docs/COMPONENTS.md).
+
+## Что есть в приложении
+
+Приложение состоит из двух разделов, переключаемых в верхнем меню.
+
+### Идеи
+
+Готовые идеи для разогрева и импровизации — открой блок, и он сразу покажет случайный вариант.
+
+- **Личности** — случайная известная личность или персонаж (реальный человек, герой книги/фильма, животное). Нужно изобразить или обыграть выпавшего персонажа.
+- **Буквы** — случайная буква русского алфавита. Переключатель «Частые / Все» — по умолчанию показываются только буквы, с которых начинается много слов; в режиме «Все» могут попасться и более редкие.
+- **Эмоции** — случайная эмоция для отыгрыша.
+
+### Упражнения
+
+Разминочные упражнения и мини-игры с более чёткими правилами.
+
+- **Начало-конец** — выпадает пара букв: с первой должно начинаться слово, на вторую — заканчиваться. Нужно быстро назвать подходящее слово. Переключатель «Частые / Все» регулирует сложность пар.
+- **Личность и предмет** — выпадает пара «личность + предмет». Основа для сценки или этюда: как эта личность могла бы использовать этот предмет.
+
+Во всех блоках есть кнопка «Обновить» (новый вариант) и «Выйти» (вернуться в меню).
+
+## Команды
+
+```bash
+npm run dev      # локальный запуск с автообновлением
+npm run build    # сборка в dist/
+npm run preview  # предпросмотр собранной версии
+npm run lint     # проверка кода линтером
+```
