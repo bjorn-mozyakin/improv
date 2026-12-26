@@ -39,6 +39,13 @@ const PATHS = {
       <circle cx="12" cy="9" r="2.5" />
     </>
   ),
+  profession: (
+    <>
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+    </>
+  ),
   personalityObject: (
     <>
       <circle cx="8" cy="7" r="3" />

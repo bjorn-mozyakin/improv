@@ -1,0 +1,22 @@
+@use '../../styles/variables' as v;
+
+.professions {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: v.$space-4;
+  padding: v.$space-4;
+
+  &__toggle {
+    display: flex;
+    gap: v.$space-2;
+  }
+
+  &__controls {
+    display: flex;
+    justify-content: center;
+    gap: v.$space-4;
+  }
+}

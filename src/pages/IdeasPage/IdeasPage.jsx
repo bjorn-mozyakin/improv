@@ -18,6 +18,9 @@ function IdeasPage() {
         <Link to="/places" className="ideas__grid-item">
           <BlockCard title="Места" icon="place" />
         </Link>
+        <Link to="/professions" className="ideas__grid-item">
+          <BlockCard title="Профессии" icon="profession" />
+        </Link>
       </div>
     </main>
   )

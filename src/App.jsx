@@ -6,6 +6,7 @@ import PersonalitiesPage from './pages/PersonalitiesPage/PersonalitiesPage'
 import LettersPage from './pages/LettersPage/LettersPage'
 import EmotionsPage from './pages/EmotionsPage/EmotionsPage'
 import PlacesPage from './pages/PlacesPage/PlacesPage'
+import ProfessionsPage from './pages/ProfessionsPage/ProfessionsPage'
 import StartEndPage from './pages/StartEndPage/StartEndPage'
 import PersonalityObjectPage from './pages/PersonalityObjectPage/PersonalityObjectPage'
 
@@ -21,6 +22,7 @@ function App() {
       <Route path="/letters" element={<LettersPage />} />
       <Route path="/emotions" element={<EmotionsPage />} />
       <Route path="/places" element={<PlacesPage />} />
+      <Route path="/professions" element={<ProfessionsPage />} />
       <Route path="/start-end" element={<StartEndPage />} />
       <Route path="/personality-object" element={<PersonalityObjectPage />} />
     </Routes>
